@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom Garden — a cozy gardening game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">🌻 Bloom Garden</div>
+    <div class="season-box">
+      <span id="seasonLabel" class="season-name">Spring</span>
+      <span id="dayLabel" class="day-label">Day 1 / 28</span>
+    </div>
+    <div class="coins-box">🪙 <span id="coins">40</span> coins</div>
+    <div class="goal-box">
+      <span id="goalText">Goal: 800 coins by Day 28</span>
+      <div class="goal-bar"><div id="goalFill" class="goal-fill"></div></div>
+    </div>
+  </header>
+
+  <div id="calendar" class="calendar" aria-label="Season calendar"></div>
+
+  <main class="layout">
+    <aside class="panel shop-panel">
+      <h2>🌱 Seed Shop</h2>
+      <p class="panel-note">Click a packet to buy one seed. ★ pays double in its season.</p>
+      <div id="shopList" class="shop-list"></div>
+      <h2>📊 Season</h2>
+      <div id="seasonStats" class="season-stats"></div>
+    </aside>
+
+    <section class="garden-wrap">
+      <canvas id="garden" width="720" height="560"></canvas>
+      <p class="garden-hint">Click a bed to use the selected tool · <b>Space</b> ends the day · <b>1–5</b> seeds · <b>6/7/8</b> tools · <b>S</b> sell · <b>M</b> sound</p>
+    </section>
+
+    <aside class="panel basket-panel">
+      <h2>🧺 Harvest Basket</h2>
+      <div id="basketList" class="basket-list"></div>
+      <button id="sellBtn" class="sell-btn" type="button">Sell harvest — 0 coins</button>
+      <h2>🗒️ Garden Notes</h2>
+      <ul id="logList" class="log-list"></ul>
+    </aside>
+  </main>
+
+  <footer class="toolbar">
+    <div id="toolBar" class="tool-bar"></div>
+    <button id="endDayBtn" class="end-day-btn" type="button">🌙 End Day (Space)</button>
+    <button id="muteBtn" class="mute-btn" type="button">🔊 Sound on</button>
+  </footer>
+</div>
+
+<div id="titleOverlay" class="overlay">
+  <div class="overlay-card">
+    <h1>🌻 Bloom Garden</h1>
+    <p>A cozy gardening game. Plant seeds, water them every day, shoo away
+    weeds and aphids, and sell your harvest.</p>
+    <p><b>Goal: earn 800 coins by the end of Day 28.</b><br>
+    Crops pay double in their favourite season — plan around the calendar.
+    Winter slows everything down, so harvest before the cold.</p>
+    <p class="controls">Mouse: click beds &amp; buttons · Keys: <b>1–5</b> seeds,
+    <b>6</b> water, <b>7</b> harvest, <b>8</b> shovel, <b>Space</b> end day,
+    <b>S</b> sell, <b>M</b> mute</p>
+    <button id="startBtn" class="start-btn" type="button">Start gardening</button>
+  </div>
+</div>
+
+<div id="endOverlay" class="overlay hidden">
+  <div class="overlay-card">
+    <h1 id="endTitle">Season complete!</h1>
+    <p id="endText"></p>
+    <p id="endStats" class="end-stats"></p>
+    <button id="restartBtn" class="start-btn" type="button">Play again</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
